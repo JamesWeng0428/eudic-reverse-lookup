@@ -4,6 +4,24 @@ Which English word would you use for 纸巾? EuDic Reverse Lookup adds a Chinese
 
 The Python builder reads bilingual definitions and marked collocations from local MDX files. It ranks direct matches and related terms separately. A small set of hand-written notes explains everyday distinctions, including quilt, duvet, and comforter. When a phrase has no entry of its own, the link shows which headword it opens. Everything runs locally.
 
+## 下载桌面版 · Download
+
+[打开最新版本下载页](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest) ，在 **Assets** 里选择适合自己电脑的文件。应用自带运行环境，全部处理都在本机完成。
+
+| 电脑 | 下载文件 |
+| --- | --- |
+| Mac，M 系列芯片 | `EuDic-Reverse-Lookup-Mac-Apple-Silicon.zip` |
+| Mac，Intel 芯片 | `EuDic-Reverse-Lookup-Mac-Intel.zip` |
+| Windows，64 位 Intel / AMD | `EuDic-Reverse-Lookup-Windows-x64.exe` |
+
+1. Mac 先解压，再双击 **EuDic Reverse Lookup**。Windows 直接双击下载的应用。
+2. 点击 **选择词库文件夹并生成**，选自己的词库目录。子文件夹会一起扫描。支持下表三种双解 MDX 版式，有其中一本即可。改过名的文件会抽查前 512 个词条识别版式。
+3. 完成后点 **显示生成的文件**，把 **中文反查.mdx** 导入欧路的 **词库管理**，再把它排到「听力原声例句」前。回到搜索框试试「杯子」。
+
+默认保存位置是「下载」，也可以在窗口中更改。重复生成会另存一份，保留旧文件。查到哪些表达取决于你选的词库，点开英文词条需要在欧路中启用对应的原词库。
+
+The Mac builds are ad-hoc signed and have not been notarized by Apple. If macOS blocks the first launch, check the download source and use the per-app option described in [Apple’s instructions](https://support.apple.com/en-us/102445). The Windows build does not have a publisher signing certificate.
+
 ## Try the demo
 
 With Python 3.10+ and [uv](https://docs.astral.sh/uv/), run this from the repository directory.
@@ -16,7 +34,7 @@ The demo creates three original example records, reads all three source formats,
 
 ## Build an index for your dictionaries
 
-The full build supports the entry layouts of the following three English–Chinese MDX editions. Place one matching file of each kind under a local directory. Subdirectories are supported.
+The full build supports the entry layouts of the following three English–Chinese MDX editions. Place one or more supported editions under a local directory, with a single file per edition. Subdirectories are supported.
 
 | Source layout | Filename pattern |
 | --- | --- |
@@ -35,4 +53,4 @@ Import the generated **中文反查.mdx** through EuDic’s dictionary manager a
 
 On the developer’s three local editions, the index contained 134,535 Chinese entries. The test suite checked all 246,648 link destinations against the source headwords and passed 106 vocabulary queries. The query set includes everyday objects and reviewed examples. These figures describe that build; other MDX packages may use different HTML or contain different words. Some valid translations may be missing.
 
-The MIT license covers the code and original usage notes in this repository. Supply your own dictionaries. Publisher dictionaries and generated indexes containing their text are excluded from the release.
+The desktop packaging recipe and bundled component notices are in `packaging/`. The MDX reader includes GPL-3.0 code and its source is included with the desktop applications. The MIT license covers the code and original usage notes in this repository. Supply your own dictionaries. Publisher dictionaries and generated indexes containing their text are excluded from the release.

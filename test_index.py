@@ -116,10 +116,9 @@ def evaluate(path):
 
 
 def audit(path, root, previous=None):
-    from build_index import BOOKS
+    from sources import find_sources
     heads = set()
-    for _, pattern, _ in BOOKS:
-        filename, = root.rglob(pattern)
+    for _, filename in find_sources(root):
         heads.update(key.decode().strip() for key in MDX(str(filename)).keys())
     seen, errors = set(), []
     links = 0

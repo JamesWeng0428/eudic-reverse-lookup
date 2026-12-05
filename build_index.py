@@ -16,17 +16,13 @@ import re
 import sys
 import unicodedata
 from phrase_index import collocations
+from sources import BOOKS, find_sources
 
 from lxml import etree, html
 from mdict_utils.base.readmdict import MDX
 from mdict_utils.base.writemdict import MDictWriter
 
 TITLE = "中文反查"
-BOOKS = (
-    ("柯林斯", "柯林斯双解.mdx", '//div[@class="collins_en_cn"]/div/span[@tid]/following-sibling::span[1]'),
-    ("朗文", "LDOCE6*.mdx", '//span[@class="def"]/tran'),
-    ("牛津", "*第9版*.mdx", '//def/chn'),
-)
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]{1,14}")
 HEADWORD = re.compile(rb"[A-Za-z][A-Za-z '-]{0,79}")
 NOTES = re.compile(r"\([^()]*\)|〔[^〔〕]*〕|【[^【】]*】|\[[^\[\]]*\]")
@@ -74,14 +70,14 @@ def tokens(text):
     return frozenset(result)
 
 
-def extract(root):
-    for book_id, (name, pattern, selector) in enumerate(BOOKS):
-        files = sorted(root.rglob(pattern))
-        if len(files) != 1:
-            raise ValueError(f"{name}匹配到 {len(files)} 份文件，请检查 {root} 下的 {pattern}")
+def extract(root, sources=None, progress=print):
+    for book, path in find_sources(root) if sources is None else sources:
+        name, _, selector = book
+        book_id = BOOKS.index(book)
+        progress(f"正在读取{name} · {path.name}")
         select = etree.XPath(selector)
         count = 0
-        for key, record in MDX(str(files[0])).items():
+        for key, record in MDX(str(path)).items():
             if not HEADWORD.fullmatch(key) or record.lstrip().startswith(b"@@@LINK="):
                 continue
             if b"<" not in record:
@@ -129,7 +125,9 @@ def extract(root):
                     noun = part.strip() == "noun"
                 count += 1
                 yield Sense(word, form, book_id, gloss, terms, tokens(english), priority, noun)
-        print(f"{name}：{count:,} 条可索引释义", flush=True)
+        if count == 0:
+            raise ValueError(f"{path.name} 中没有识别到{name}双解释义，请检查词库版本。")
+        progress(f"{name}：{count:,} 条可索引释义")
 
 
 def make_index(senses):
@@ -273,7 +271,7 @@ def chinese_aliases(term):
 
 
 def reviewed_rows(native):
-    notes = json.loads(Path(__file__).with_name("用法补充.json").read_text())
+    notes = json.loads(Path(__file__).with_name("用法补充.json").read_text(encoding="utf-8"))
     result = {}
     for names, items in notes.items():
         rows = []
@@ -333,7 +331,19 @@ def build(senses, output, native, phrases):
         tmp.replace(output)
     finally:
         tmp.unlink(missing_ok=True)
-    print(f"{len(pages):,} 个中文入口，文件 {output}", flush=True)
+    return len(pages)
+
+
+def generate(root, output, progress=print):
+    progress("正在识别词库…")
+    sources = find_sources(root)
+    if any(output.resolve() == path.resolve() for _, path in sources):
+        raise ValueError("请为生成的文件选择其他名称，以保留源词库。")
+    senses = list(extract(root, sources, progress))
+    progress("正在提取词条和搭配…")
+    native, phrases = collocations(root, BOOKS, senses, sources=sources)
+    progress("正在生成中文索引并写入 MDX…")
+    return build(senses, output, native, phrases)
 
 
 if __name__ == "__main__":
@@ -341,8 +351,8 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, nargs="?", default=Path.home()/"词典")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().with_name(TITLE + ".mdx"))
     args = parser.parse_args()
-    if any(args.output.resolve() == f.resolve() for _, pattern, _ in BOOKS for f in args.source.rglob(pattern)):
-        parser.error("输出文件不能覆盖源词库")
-    senses = list(extract(args.source))
-    native, phrases = collocations(args.source, BOOKS, senses)
-    build(senses, args.output, native, phrases)
+    try:
+        count = generate(args.source, args.output)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"{exc}\n")
+    print(f"{count:,} 个中文入口，文件 {args.output}")

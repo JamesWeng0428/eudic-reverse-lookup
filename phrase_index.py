@@ -3,6 +3,8 @@ from collections import defaultdict
 import re
 import unicodedata
 
+from sources import find_sources
+
 from lxml import etree, html
 from mdict_utils.base.readmdict import MDX
 
@@ -41,10 +43,10 @@ def parallel_pairs(english, chinese, heads):
         yield modifier+" "+noun, chinese_part
 
 
-def collocations(root, books, senses):
+def collocations(root, books, senses, sources=None):
+    sources = find_sources(root, books) if sources is None else sources
     native = {}
-    for _, pattern, _ in books:
-        path, = root.rglob(pattern)
+    for _, path in sources:
         for k in MDX(str(path)).keys():
             word = k.decode().strip()
             native.setdefault(word.casefold(), word)
@@ -56,12 +58,11 @@ def collocations(root, books, senses):
             noun_terms[s.word].update(s.terms)
 
     lookup = defaultdict(dict)
-    for name, pattern, _ in books:
+    for (name, _, _), path in sources:
         if name not in ("朗文", "牛津"):
             continue
         oxford = name == "牛津"
         select = etree.XPath('//x[chn and cl-blk/cl]' if oxford else '//exaen[following-sibling::example]')
-        path, = root.rglob(pattern)
         for key, record in MDX(str(path)).items():
             word = key.decode()
             if word not in noun_terms or (b"<cl-blk>" if oxford else b"<exaen>") not in record:
