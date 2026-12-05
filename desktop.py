@@ -9,16 +9,17 @@ from tempfile import TemporaryDirectory
 from threading import Event, Thread
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
+from tkinter.scrolledtext import ScrolledText
 
 from build_index import TITLE, generate
 
 
-def export_index(source, destination, progress):
+def export_index(source, destination, progress, report=None):
     # Work on the destination volume. Publish only a complete MDX; even two
     # simultaneous runs must never overwrite a dictionary or each other's file.
     with TemporaryDirectory(prefix=".eudic-", dir=destination) as directory:
         pending = Path(directory) / "index.tmp"
-        count = generate(source, pending, progress)
+        count = generate(source, pending, progress, report)
         progress("正在保存…")
         counter = 1
         while True:
@@ -55,7 +56,7 @@ class GeneratorWindow:
         panel.pack(fill="both", expand=True)
         panel.columnconfigure(0, weight=1)
         ttk.Label(panel, text="生成中文反查词库", font="TkHeadingFont").grid(sticky="w")
-        ttk.Label(panel, text="选择含 MDX 的文件夹。支持柯林斯双解、朗文英汉第六版和牛津高阶英汉第九版。", wraplength=455).grid(sticky="w", pady=(6, 14))
+        ttk.Label(panel, text="选择含英汉 MDX 的文件夹。应用会扫描子文件夹，在下方列出采用和跳过的词库。", wraplength=455).grid(sticky="w", pady=(6, 14))
         downloads = Path.home() / "Downloads"
         self.destination = downloads if downloads.is_dir() else Path.home()
         self.location = tk.StringVar(value=f"保存到　{self.destination}")
@@ -69,6 +70,8 @@ class GeneratorWindow:
         self.bar = ttk.Progressbar(panel, mode="indeterminate")
         self.bar.grid(sticky="ew", pady=(16, 8))
         ttk.Label(panel, textvariable=self.status, wraplength=455).grid(sticky="w")
+        self.results = ScrolledText(panel, width=54, height=5, wrap="word", state="disabled", font="TkDefaultFont")
+        self.results.grid(sticky="ew", pady=(8, 0))
         actions = ttk.Frame(panel)
         actions.grid(sticky="e", pady=(14, 0))
         self.show = ttk.Button(actions, text="显示生成的文件", command=self.show_output)
@@ -93,6 +96,9 @@ class GeneratorWindow:
         directory = filedialog.askdirectory(parent=self.root, title="选择含双解 MDX 词库的文件夹", mustexist=True)
         if not directory:
             return
+        self.results.configure(state="normal")
+        self.results.delete("1.0", "end")
+        self.results.configure(state="disabled")
         self.busy = True
         self.output = None
         for button in (self.change, self.choose, self.show):
@@ -108,7 +114,7 @@ class GeneratorWindow:
                 raise InterruptedError("已取消")
             self.events.put(("progress", message))
         try:
-            result = export_index(source, destination, progress)
+            result = export_index(source, destination, progress, lambda line: self.events.put(("report", line)))
         except PermissionError:
             self.events.put(("error", "无法读取词库或写入保存位置。请检查文件权限，或点击「更改位置」。"))
         except Exception as exc:
@@ -122,6 +128,12 @@ class GeneratorWindow:
                 kind, value = self.events.get_nowait()
             except Empty:
                 break
+            if kind == "report":
+                self.results.configure(state="normal")
+                self.results.insert("end", value + "\n")
+                self.results.see("end")
+                self.results.configure(state="disabled")
+                continue
             if kind == "progress":
                 if not self.closing.is_set():
                     self.status.set(value)

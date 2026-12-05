@@ -1,8 +1,8 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["mdict-utils==1.3.14", "lxml>=5,<7"]
+# dependencies = ["mdict-utils==1.3.14", "lxml>=5,<7", "lzokay==2.1.0"]
 # ///
-"""uv run build_index.py [词库目录]。读取本地三本双解词库，一次生成所有中文入口。"""
+"""uv run build_index.py [词库目录]。自动读取本地英汉词库，一次生成所有中文入口。"""
 from __future__ import annotations
 
 import argparse
@@ -15,11 +15,10 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from phrase_index import collocations
-from sources import BOOKS, find_sources
+from phrase_index import collocations, resolve_phrases
+from formats import definitions
+from sources import MDX, dictionary_files, distinct_files
 
-from lxml import etree, html
-from mdict_utils.base.readmdict import MDX
 from mdict_utils.base.writemdict import MDictWriter
 
 TITLE = "中文反查"
@@ -28,8 +27,6 @@ HEADWORD = re.compile(rb"[A-Za-z][A-Za-z '-]{0,79}")
 NOTES = re.compile(r"\([^()]*\)|〔[^〔〕]*〕|【[^【】]*】|\[[^\[\]]*\]")
 WORDS = re.compile(r"[a-z]+")
 STOP = set("""a about also an and another any are around as at be been being by can do does especially etc for from had has have he her his how if in into is it its made make many may more most of often on one or other out over particularly people person place put similar some someone something such than that the their them then there these they thing things this those to two type usually very what when where which while who with you your yourself used use using kind""".split())
-EXCLUDED_OXFORD = {"idm-g", "pv-g", "dr-g", "un-g", "cl-g"}
-EXCLUDED_LONGMAN = {"at-link", "phrvbentry", "runon", "collocate", "exas", "lexunit"}
 
 
 @dataclass(slots=True)
@@ -42,6 +39,7 @@ class Sense:
     tokens: frozenset[str]
     priority: int
     noun: bool
+    prefer_gloss: bool
 
 
 def chinese_terms(gloss):
@@ -70,64 +68,40 @@ def tokens(text):
     return frozenset(result)
 
 
-def extract(root, sources=None, progress=print):
-    for book, path in find_sources(root) if sources is None else sources:
-        name, _, selector = book
-        book_id = BOOKS.index(book)
-        progress(f"正在读取{name} · {path.name}")
-        select = etree.XPath(selector)
-        count = 0
-        for key, record in MDX(str(path)).items():
-            if not HEADWORD.fullmatch(key) or record.lstrip().startswith(b"@@@LINK="):
+def is_reverse_index(reader):
+    header = reader.header
+    return (header.get(b"Title", b"").decode(errors="replace") == TITLE
+            and "本地双解词库" in header.get(b"Description", b"").decode(errors="replace"))
+
+
+def read_source(path, book_id, progress=None):
+    reader = MDX(str(path))
+    if is_reverse_index(reader):
+        return None
+    results = []
+    layouts = Counter()
+    index = 0
+    for index, (key, record) in enumerate(reader.items(), 1):
+        if progress and index % 10000 == 0:
+            progress(f"{path.name} · 已读 {index:,} / {len(reader):,} 个词条")
+        if not HEADWORD.fullmatch(key) or record.lstrip().startswith(b"@@@LINK="):
+            continue
+        word = sys.intern(key.decode().strip())
+        rows = set()
+        for layout, gloss, english, noun, form, priority in definitions(word, record.decode(errors="replace")):
+            terms = chinese_terms(gloss)
+            if not terms or (gloss, form) in rows:
                 continue
-            if b"<" not in record:
-                continue
-            word = sys.intern(key.decode().strip())
-            try:
-                page = html.fromstring(record.decode())
-            except etree.ParserError:
-                continue
-            priority = 0
-            if name == "朗文":
-                marks = page.xpath('//span[contains(@class,"level tooltip")][1]/text()')
-                priority = max((x.count("●") for x in marks), default=0)
-            for node in select(page):
-                gloss = node.text_content().strip()
-                terms = chinese_terms(gloss)
-                if not terms:
-                    continue
-                parent = node.getparent()
-                form = word
-                if name == "柯林斯":
-                    part = node.getprevious().text_content()
-                    if any(x in part for x in ("PHRASE", "PHRASAL VERB","习语","短语动词")):
-                        continue
-                    english = parent.text_content().partition(gloss)[2].split("【", 1)[0]
-                    noun = "名词" in part and "代名词" not in part and "动名词" not in part
-                    if "N-PLURAL" in part:
-                        bold = node.xpath("following-sibling::b[1]")
-                        if bold and bold[0].text_content().lower() in {word.lower()+"s", word.lower()+"es"}:
-                            form = bold[0].text_content()
-                elif name == "朗文":
-                    if any(EXCLUDED_LONGMAN.intersection(a.get("class","").split()) for a in node.iterancestors()):
-                        continue
-                    sense = parent.getparent()
-                    if sense.xpath('./span[@class="lexunit"]'):
-                        continue
-                    english = parent.text_content().partition(gloss)[0]
-                    parts = node.xpath('ancestor::span[@class="entryhead"][1]/span[@class="pos"]/text()')
-                    noun = any(p.strip() == "noun" for p in parts)
-                else:
-                    if any(a.tag in EXCLUDED_OXFORD for a in node.iterancestors()):
-                        continue
-                    english = parent.text_content().partition(gloss)[0]
-                    part = node.xpath('string((ancestor::*[self::subentry-g or self::h-g][1]/top-g//pos)[1])')
-                    noun = part.strip() == "noun"
-                count += 1
-                yield Sense(word, form, book_id, gloss, terms, tokens(english), priority, noun)
-        if count == 0:
-            raise ValueError(f"{path.name} 中没有识别到{name}双解释义，请检查词库版本。")
-        progress(f"{name}：{count:,} 条可索引释义")
+            rows.add((gloss, form))
+            layouts[layout] += 1
+            results.append(Sense(word, form or word, book_id, gloss, terms, tokens(english), priority, noun, layout == "朗文"))
+    if index != len(reader):
+        raise ValueError(f"MDX 只读出了 {index:,} / {len(reader):,} 个词条")
+    if not results:
+        return (), (), (), layouts
+    heads = [k.decode().strip() for k in reader.keys()]
+    phrases = list(collocations(reader, layouts))
+    return results, heads, phrases, layouts
 
 
 def make_index(senses):
@@ -232,7 +206,7 @@ def candidates(query, senses, index):
                 for term in s.terms:
                     term_books[term].add(s.book)
             best = max(matches, key=lambda s: (
-                len(s.gloss) <= 80, max(len(term_books[t]) for t in s.terms), s.book == 1,
+                len(s.gloss) <= 80, max(len(term_books[t]) for t in s.terms), s.prefer_gloss,
                 len(s.gloss) > len(query), -len(s.gloss)))
             form = next((s.form.lower() for s in matches if s.form != s.word), word)
             rows.append((word, form, best.gloss))
@@ -334,16 +308,56 @@ def build(senses, output, native, phrases):
     return len(pages)
 
 
-def generate(root, output, progress=print):
-    progress("正在识别词库…")
-    sources = find_sources(root)
-    if any(output.resolve() == path.resolve() for _, path in sources):
-        raise ValueError("请为生成的文件选择其他名称，以保留源词库。")
-    senses = list(extract(root, sources, progress))
-    progress("正在提取词条和搭配…")
-    native, phrases = collocations(root, BOOKS, senses, sources=sources)
-    progress("正在生成中文索引并写入 MDX…")
-    return build(senses, output, native, phrases)
+def generate(root, output, progress=print, report=None):
+    paths = dictionary_files(root)
+    if output.exists() and any(p.resolve() == output.resolve() for p in paths):
+        try:
+            existing = MDX(str(output))
+            own_output = is_reverse_index(existing)
+        except Exception:
+            own_output = False
+        if not own_output:
+            raise ValueError("输出文件与已有词库同名，请选择新的输出位置。")
+    senses, native, expressions = [], {}, []
+    accepted = 0
+    def notify(path, message):
+        line = f"{path.relative_to(root)}　{message}"
+        if report is not None:
+            report(line)
+        else:
+            progress(line)
+
+    for book_id, path in enumerate(distinct_files(paths, notify)):
+        progress(f"正在读取 {path.relative_to(root)}…")
+        try:
+            result = read_source(path, book_id, progress)
+        except (MemoryError, InterruptedError):
+            raise
+        except Exception as exc:
+            detail = str(exc).strip() or type(exc).__name__
+            notify(path, f"跳过 · MDX 无法完整读取（{detail}）")
+            continue
+        if result is None:
+            notify(path, "跳过 · 已生成的中文反查文件")
+            continue
+        found, heads, phrases, layouts = result
+        if not found:
+            notify(path, "跳过 · 未找到可索引的英汉释义")
+            continue
+        # Commit a book only after all its record blocks and collocations were read.
+        senses.extend(found)
+        for word in heads:
+            folded = word.casefold()
+            if folded not in native or word == folded:
+                native[folded] = word
+        expressions.extend(phrases)
+        accepted += 1
+        notify(path, f"已采用 · {'、'.join(k for k, _ in layouts.most_common())} · {len(found):,} 条释义")
+    if not accepted:
+        raise ValueError("没有识别出可以生成反查的英汉释义，请查看词库识别结果。")
+    progress(f"正在合并 {accepted} 本词库并生成中文索引…")
+    lookup = resolve_phrases(expressions, senses, native)
+    return build(senses, output, native, lookup)
 
 
 if __name__ == "__main__":

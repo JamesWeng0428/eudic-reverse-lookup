@@ -15,7 +15,7 @@ The Python builder reads bilingual definitions and marked collocations from loca
 | Windows，64 位 Intel / AMD | [直接下载 EXE](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest/download/EuDic-Reverse-Lookup-Windows-x64.exe) |
 
 1. Mac 先解压，再双击 **EuDic Reverse Lookup**。Windows 直接双击下载的应用。
-2. 点击 **选择词库文件夹并生成**，选自己的词库目录。子文件夹会一起扫描。支持下表三种双解 MDX 版式，有其中一本即可。改过名的文件会抽查前 512 个词条识别版式。
+2. 点击 **选择词库文件夹并生成**，选自己的词库目录。子文件夹会一起扫描。程序按词条里的释义结构识别每个 MDX。文件名可以自定，同一本词典的不同版本也可以放在一起。窗口里会列出每个文件是否采用，以及跳过的原因。
 3. 完成后点 **显示生成的文件**，把 **中文反查.mdx** 导入欧路的 **词库管理**，再把它排到「听力原声例句」前。回到搜索框试试「杯子」。
 
 默认保存位置是「下载」，也可以在窗口中更改。重复生成会另存一份，保留旧文件。查到哪些表达取决于你选的词库，点开英文词条需要在欧路中启用对应的原词库。
@@ -34,13 +34,15 @@ The demo creates three original example records, reads all three source formats,
 
 ## Build an index for your dictionaries
 
-The full build supports the entry layouts of the following three English–Chinese MDX editions. Place one or more supported editions under a local directory, with a single file per edition. Subdirectories are supported.
+The builder reads each MDX under the selected folder. It combines supported English–Chinese entries across files and editions, ignores identical copies, and reports files with unreadable data or no recognizable definitions. MDX files with LZO-compressed blocks are supported. MDD files contain resources and are left out of the scan.
 
-| Source layout | Filename pattern |
+| Entry format | What the builder reads |
 | --- | --- |
-| Collins bilingual | `柯林斯双解.mdx` |
-| Longman LDOCE 6 bilingual | `LDOCE6*.mdx` |
-| Oxford Advanced Learner’s 9 bilingual | `*第9版*.mdx` |
+| Oxford bilingual | The ninth-edition definition structure and the OALD10/OALDPE `deft/chn` structure |
+| Longman and Collins | LDOCE bilingual definitions, older Longman formatted glosses, and two Collins COBUILD layouts |
+| Other English–Chinese MDX | Recognizable definition/translation fields, Chinese text paired with an English definition, or short POS-prefixed glosses such as `n. 茶杯；杯子` |
+
+牛津十版按文件内的结构识别。同名 MDX 可能来自不同制作者。我们用 [OALD10 转换器的公开测试词条](https://github.com/shoujocyber/OALD10-Yomitan-Converter/blob/5f60aed80ede1bf5c09ee49eb341546b1f452b5b/tests/fixtures/synthetic_entries.json) 验证了这一版式。仅有图片、例句、需要口令或使用未知结构的词库可能被跳过。采用某个文件表示其中有可索引释义，覆盖范围以实际解析到的词条为准。
 
 ```sh
 uv run build_index.py "$HOME/词典"
@@ -51,6 +53,6 @@ Import the generated **中文反查.mdx** through EuDic’s dictionary manager a
 
 ## Coverage and tests
 
-On the developer’s three local editions, the index contained 134,535 Chinese entries. The test suite checked all 246,648 link destinations against the source headwords and passed 106 vocabulary queries. The query set includes everyday objects and reviewed examples. These figures describe that build; other MDX packages may use different HTML or contain different words. Some valid translations may be missing.
+In version 1.0, on the developer’s three original local editions, the index contained 134,535 Chinese entries. The test suite checked all 246,648 link destinations against the source headwords and passed 106 vocabulary queries. The query set includes everyday objects and reviewed examples. These figures describe that build; other MDX packages may use different HTML or contain different words. Some valid translations may be missing.
 
 The desktop packaging recipe and bundled component notices are in `packaging/`. The MDX reader includes GPL-3.0 code and its source is included with the desktop applications. The MIT license covers the code and original usage notes in this repository. Supply your own dictionaries. Publisher dictionaries and generated indexes containing their text are excluded from the release.

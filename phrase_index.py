@@ -3,10 +3,7 @@ from collections import defaultdict
 import re
 import unicodedata
 
-from sources import find_sources
-
 from lxml import etree, html
-from mdict_utils.base.readmdict import MDX
 
 PHRASE = re.compile(r"[a-z]+(?:[- ][a-z]+){1,3}")
 CHINESE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]{2,12}")
@@ -43,29 +40,16 @@ def parallel_pairs(english, chinese, heads):
         yield modifier+" "+noun, chinese_part
 
 
-def collocations(root, books, senses, sources=None):
-    sources = find_sources(root, books) if sources is None else sources
-    native = {}
-    for _, path in sources:
-        for k in MDX(str(path)).keys():
-            word = k.decode().strip()
-            native.setdefault(word.casefold(), word)
-            if word == word.lower():
-                native[word] = word
-    noun_terms = defaultdict(set)
-    for s in senses:
-        if s.noun:
-            noun_terms[s.word].update(s.terms)
-
-    lookup = defaultdict(dict)
-    for (name, _, _), path in sources:
-        if name not in ("朗文", "牛津"):
+def collocations(reader, layouts):
+    """Collect short aligned candidates; the noun evidence can come from another book."""
+    for name in ("朗文", "牛津"):
+        if name not in layouts:
             continue
         oxford = name == "牛津"
         select = etree.XPath('//x[chn and cl-blk/cl]' if oxford else '//exaen[following-sibling::example]')
-        for key, record in MDX(str(path)).items():
+        for key, record in reader.items():
             word = key.decode()
-            if word not in noun_terms or (b"<cl-blk>" if oxford else b"<exaen>") not in record:
+            if (b"<cl-blk>" if oxford else b"<exaen>") not in record:
                 continue
             for node in select(html.fromstring(record.decode())):
                 if oxford:
@@ -78,17 +62,26 @@ def collocations(root, books, senses, sources=None):
                     english, chinese = english_text(marked), node.find('chn').text_content()
                 else:
                     english, chinese = node.text_content(), node.getnext().text_content()
-                for en, zh in parallel_pairs(english, chinese, noun_terms[word]):
-                    if not PHRASE.fullmatch(en) or not CHINESE.fullmatch(zh):
-                        continue
-                    if set(en.split()) & STRUCTURAL:
-                        continue
-                    target = native.get(en)
-                    if not target:
-                        # Only a marked Oxford noun collocation may link to its
-                        # containing headword. Never turn a sentence match into a link.
-                        if not oxford or en.split()[-1] not in (word.lower(), word.lower()+"s") and not en.startswith(word.lower()+" "):
-                            continue
-                        target = word
-                    lookup[zh][en] = target
-    return native, lookup
+                normalized = HEAD.sub("", english.strip().lower())
+                if PHRASE.fullmatch(normalized) or re.fullmatch(r"[a-z]+(?:/[a-z]+){1,4} [a-z]+", normalized):
+                    yield word, english, chinese, oxford
+
+
+def resolve_phrases(expressions, senses, native):
+    noun_terms = defaultdict(set)
+    for sense in senses:
+        if sense.noun:
+            noun_terms[sense.word].update(sense.terms)
+    lookup = defaultdict(dict)
+    for word, english, chinese, oxford in expressions:
+        if word not in noun_terms:
+            continue
+        for en, zh in parallel_pairs(english, chinese, noun_terms[word]):
+            if not PHRASE.fullmatch(en) or not CHINESE.fullmatch(zh) or set(en.split()) & STRUCTURAL:
+                continue
+            target = native.get(en)
+            if not target and oxford and (en.split()[-1] in (word.lower(), word.lower()+"s") or en.startswith(word.lower()+" ")):
+                target = word
+            if target:
+                lookup[zh][en] = target
+    return lookup

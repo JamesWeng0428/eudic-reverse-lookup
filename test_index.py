@@ -1,13 +1,13 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["mdict-utils==1.3.14", "lxml>=5,<7"]
+# dependencies = ["mdict-utils==1.3.14", "lxml>=5,<7", "lzokay==2.1.0"]
 # ///
 """uv run --with lxml --with mdict-utils python test_index.py [待测 MDX 文件]"""
 import argparse
 from pathlib import Path
 import sys
 from lxml import html
-from mdict_utils.base.readmdict import MDX
+from sources import MDX, dictionary_files, distinct_files
 
 # Each expected expression should be visible among the first six links.
 CASES = {
@@ -116,10 +116,18 @@ def evaluate(path):
 
 
 def audit(path, root, previous=None):
-    from sources import find_sources
     heads = set()
-    for _, filename in find_sources(root):
-        heads.update(key.decode().strip() for key in MDX(str(filename)).keys())
+    from build_index import read_source
+    for i, path_in in enumerate(distinct_files(dictionary_files(root), lambda *_: None)):
+        try:
+            book = read_source(path_in, i)
+        except (MemoryError, InterruptedError):
+            raise
+        except Exception:
+            continue
+        if book and book[0]:
+            heads.update(book[1])
+        del book
     seen, errors = set(), []
     links = 0
     for key, data in MDX(str(path)).items():
@@ -148,7 +156,7 @@ def audit(path, root, previous=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("index", type=Path, nargs="?", default=Path(__file__).with_name("中文反查.mdx"))
-    parser.add_argument("--sources", type=Path, help="检查全部跳转在本地三本词库中是否有对应词条")
+    parser.add_argument("--sources", type=Path, help="检查全部跳转在采用的源词库中是否有对应词条")
     parser.add_argument("--previous", type=Path, help="对比旧版中文入口，配合 --sources 使用")
     args = parser.parse_args()
     passed = evaluate(args.index)

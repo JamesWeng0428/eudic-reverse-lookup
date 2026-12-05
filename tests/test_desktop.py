@@ -37,15 +37,12 @@ class ExportTests(unittest.TestCase):
                 check_cup(output)
             self.assertEqual((root / "中文反查.mdx").read_bytes(), b"existing")
 
-    def test_empty_unsupported_and_duplicate(self):
+    def test_empty_and_unsupported(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            for phrase in ("没有 MDX", "没有识别出", "多份柯林斯"):
+            for phrase in ("没有 MDX", "没有识别出"):
                 if phrase == "没有识别出":
                     (root / "other.mdx").write_bytes(b"broken")
-                if phrase == "多份柯林斯":
-                    fixture(root / "one.mdx")
-                    fixture(root / "two.mdx")
                 with self.assertRaisesRegex(ValueError, phrase):
                     export_index(root, root, lambda _: None)
                 self.assertFalse((root / "中文反查.mdx").exists())

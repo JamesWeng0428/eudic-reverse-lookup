@@ -24,7 +24,7 @@ def bundle():
         notices.mkdir()
         shutil.copy(ROOT / "LICENSE", notices / "project-MIT.txt")
         shutil.copy(ROOT / "packaging/GPL-3.0.txt", notices)
-        for package in ("lxml", "mdict-utils", "pyinstaller"):
+        for package in ("lxml", "lzokay", "mdict-utils", "pyinstaller"):
             dep = distribution(package)
             for name in dep.files or ():
                 if name.name.lower().startswith(("license", "licence", "copying")):
