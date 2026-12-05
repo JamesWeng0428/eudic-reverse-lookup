@@ -46,13 +46,14 @@ The builder reads each MDX under the selected folder. It combines supported Engl
 
 ```sh
 uv run build_index.py "$HOME/词典"
-uv run test_index.py 中文反查.mdx --sources "$HOME/词典"
 ```
 
 Import the generated **中文反查.mdx** through EuDic’s dictionary manager and place **中文反查** above the example-sentence sources. Keep your English dictionaries enabled. Search for 被子 or 杯子, then select an English word. To choose an output path, pass `--output path/to/index.mdx` to the builder.
 
 ## Coverage and tests
 
-In version 1.0, on the developer’s three original local editions, the index contained 134,535 Chinese entries. The test suite checked all 246,648 link destinations against the source headwords and passed 106 vocabulary queries. The query set includes everyday objects and reviewed examples. These figures describe that build; other MDX packages may use different HTML or contain different words. Some valid translations may be missing.
+Version 1.1 read eight local MDX files and indexed the five containing recognizable English–Chinese definitions. It retained all 134,535 Chinese entries from version 1.0 and added 19,973. All 106 reference queries passed; all 276,459 links in that build were checked against the accepted dictionaries. Other collections will produce different results.
+
+Run `python -m unittest discover -s tests` in a development environment to exercise mixed layouts with original fixtures. The 106-query benchmark in `test_index.py` is specific to the reference collection. For a smaller collection, try looking up a Chinese definition from one of the files marked **已采用** and opening its English headword.
 
 The desktop packaging recipe and bundled component notices are in `packaging/`. The MDX reader includes GPL-3.0 code and its source is included with the desktop applications. The MIT license covers the code and original usage notes in this repository. Supply your own dictionaries. Publisher dictionaries and generated indexes containing their text are excluded from the release.
