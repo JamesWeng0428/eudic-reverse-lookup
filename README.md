@@ -2,7 +2,7 @@
 
 Which English word would you use for 纸巾? EuDic Reverse Lookup adds a Chinese search entry to EuDic. Search for 纸巾 to see **tissue** for blowing your nose, **napkin** at the dinner table, and **paper towel** for a kitchen spill. Select a word to open its English entry in your installed dictionaries.
 
-The Python builder reads bilingual definitions and marked collocations from local MDX files. It ranks direct matches and related terms separately. A small set of hand-written notes explains everyday distinctions, including quilt, duvet, and comforter. When a phrase has no entry of its own, the link shows which headword it opens. Everything runs locally.
+The macOS and Windows app detects supported bilingual MDX formats in your dictionary folder and builds a file you can import into EuDic. It indexes definitions and marked collocations. It ranks direct matches and related terms separately. A small set of hand-written notes explains everyday distinctions, including quilt, duvet, and comforter. When a phrase has no entry of its own, the link shows which headword it opens. Everything runs locally.
 
 ## 下载桌面版 · Download
 
@@ -52,7 +52,7 @@ Import the generated **中文反查.mdx** through EuDic’s dictionary manager a
 
 ## Coverage and tests
 
-Version 1.1 read eight local MDX files and indexed the five containing recognizable English–Chinese definitions. It retained all 134,535 Chinese entries from version 1.0 and added 19,973. All 106 reference queries passed; all 276,459 links in that build were checked against the accepted dictionaries. Other collections will produce different results.
+Version 1.1 read eight local MDX files and indexed the five containing recognizable English–Chinese definitions. The resulting index contains 154,508 Chinese entries, including all 134,535 from version 1.0. All 106 reference queries passed; all 276,459 links in that build were checked against the accepted dictionaries. Other collections will produce different results.
 
 Run `python -m unittest discover -s tests` in a development environment to exercise mixed layouts with original fixtures. The 106-query benchmark in `test_index.py` is specific to the reference collection. For a smaller collection, try looking up a Chinese definition from one of the files marked **已采用** and opening its English headword.
 
