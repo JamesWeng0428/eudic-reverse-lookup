@@ -1,0 +1,11 @@
+*.mdx
+*.mdd
+*.MDX
+*.MDD
+*.eudic
+*.jsonl
+*.log
+__pycache__/
+.DS_Store
+.venv/
+local/

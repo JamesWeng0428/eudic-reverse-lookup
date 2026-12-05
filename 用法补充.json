@@ -1,0 +1,133 @@
+{
+  "泳镜|游泳镜|游泳眼镜|游泳护目镜": [
+    ["swimming goggles", "goggles", "游泳时戴的一副防水眼镜。也说 swim goggles；在泳池边可以简称 goggles。"]
+  ],
+  "护目镜": [
+    ["goggles", "", "紧贴眼周的防护眼镜，通常用复数。一副是 a pair of goggles。"],
+    ["safety goggles", "goggles", "实验室或工作时戴的防护眼镜。"],
+    ["swimming goggles", "goggles", "游泳时戴的泳镜。"],
+    ["ski goggles", "goggles", "滑雪时戴的雪镜。"]
+  ],
+  "雪镜|滑雪镜|滑雪护目镜": [
+    ["ski goggles", "goggles", "滑雪时戴的护目镜，通常用复数。"]
+  ],
+  "潜水镜|潜水面镜": [
+    ["diving mask", "mask", "潜水或浮潜时戴的面镜，通常罩住眼睛和鼻子。也说 dive mask。"]
+  ],
+  "泳衣|游泳衣": [
+    ["swimsuit", "", "说一件游泳穿的衣服可以用 a swimsuit，尤其常指女式泳衣。"],
+    ["bathing suit", "", "日常说法，也指一件泳衣。"],
+    ["swimwear", "", "各类泳装的统称，常见于商店分类，通常作不可数名词。"],
+    ["swimming costume", "", "英式说法，常指女式泳衣。"],
+    ["bikini", "", "特指比基尼式两件套。"]
+  ],
+  "泳装": [
+    ["swimwear", "", "泳装的统称，适合商店分类或说一类衣服。"],
+    ["swimsuit", "", "指一件具体的泳衣。"],
+    ["bathing suit", "", "日常说一件泳衣。"]
+  ],
+  "连体泳衣|连体游泳衣|连体泳装": [
+    ["one-piece swimsuit", "swimsuit", "上下连成一件的泳衣。语境清楚时也可以说 a one-piece。"]
+  ],
+  "泳裤|游泳裤|男式泳裤": [
+    ["swimming trunks", "", "男式游泳短裤，通常用复数，也常说 swim trunks。"]
+  ],
+  "纸巾": [
+    ["tissue", "", "擦鼻子、擦眼泪用的柔软纸巾。想跟人要一张，可以说 Do you have a tissue?"],
+    ["napkin", "", "餐桌上擦嘴或铺在腿上的餐巾。要强调纸质，可以说 paper napkin。"],
+    ["paper towel", "", "厨房吸水、擦台面，或洗手后擦手的厚纸。"],
+    ["wet wipe", "wipe", "已经浸湿、用来清洁的湿巾。"],
+    ["Kleenex", "", "面巾纸品牌名；日常也有人这样称呼面巾纸。"]
+  ],
+  "面巾纸|抽纸|抽取式面巾纸|手帕纸|纸手帕": [
+    ["tissue", "", "擦鼻子、擦眼泪的软纸。一盒是 a box of tissues；随身一小包是 a pack of tissues。"],
+    ["facial tissue", "tissue", "面巾纸，常见于包装或商品分类。"]
+  ],
+  "餐纸|餐巾纸|纸餐巾": [
+    ["napkin", "", "吃饭时擦嘴的餐巾。"],
+    ["paper napkin", "napkin", "明确指出是一次性的纸餐巾。"],
+    ["serviette", "", "餐巾的另一种说法，常见于英式英语。"]
+  ],
+  "厨房纸|厨房用纸|厨房纸巾|厨房用卷纸": [
+    ["paper towel", "", "厨房用来吸水、吸油或擦台面的厚纸；一卷可说 a roll of paper towels。"],
+    ["kitchen roll", "", "英式英语里指成卷的厨房用纸。"]
+  ],
+  "湿巾|湿纸巾": [
+    ["wet wipe", "wipe", "已经湿润的一次性擦拭巾；一包常说 a pack of wet wipes。"]
+  ],
+  "厕纸|卫生纸|卫生间用纸": [
+    ["toilet paper", "", "厕所里使用的卫生纸。"],
+    ["toilet roll", "", "强调一卷卫生纸。"]
+  ],
+  "卷筒卫生纸|卫生纸卷|卷筒厕纸": [
+    ["toilet roll", "", "一卷卫生纸；也可以说 a roll of toilet paper。"]
+  ],
+  "卷纸": [
+    ["toilet roll", "", "放在厕所里的一卷卫生纸。"],
+    ["paper towel", "", "厨房里吸水、擦台面的卷纸可说 a roll of paper towels。"]
+  ],
+  "水杯": [
+    ["cup", "", "饮水的杯子，尤其是有柄的杯子。"],
+    ["glass", "", "桌上喝水用的玻璃杯。"],
+    ["water bottle", "", "如果你说的是随身带走、有盖的水瓶。"]
+  ],
+  "被套|被罩": [
+    ["duvet cover", "duvet", "套在被芯外面、可以拆洗的布套。"]
+  ],
+  "被芯": [
+    ["duvet insert", "duvet", "装进被套里的填充被芯，商品名称中常见。"]
+  ],
+  "勺子|调羹": [
+    ["spoon", "", "舀汤、吃饭或搅拌用的勺子。"],
+    ["teaspoon", "", "搅茶或咖啡的小勺，也是一种配方计量单位。"],
+    ["tablespoon", "", "大汤匙，也是一种配方计量单位。"]
+  ],
+  "锅铲|炒菜铲": [
+    ["spatula", "", "在锅里翻面、翻炒用的铲子，也可指刮面糊的软刮刀。"],
+    ["fish slice", "", "英式英语中，用来翻鱼或其他食物的扁铲。"]
+  ],
+  "洗手液|洗手皂液": [
+    ["liquid hand soap", "soap", "放在洗手池边、加水揉搓并冲掉的液体皂。"]
+  ],
+  "指甲剪|指甲钳|指甲刀": [
+    ["nail clippers", "", "按压杠杆来剪指甲的指甲钳，通常用复数。"],
+    ["nail scissors", "", "形状像小剪刀的修甲工具。"]
+  ],
+  "双肩包|双肩背包": [
+    ["backpack", "", "两条肩带背在背上的包。"],
+    ["rucksack", "", "也指双肩背包，英式英语中常见。"]
+  ],
+  "人字拖|人字拖鞋|夹脚拖鞋": [
+    ["flip-flops", "", "带子从大脚趾和第二趾之间穿过的拖鞋。一双是 a pair of flip-flops。"]
+  ],
+  "耳塞式耳机|入耳式耳机": [
+    ["earbuds", "earbud", "戴在耳朵里的小耳机；强调塞入耳道可以说 in-ear headphones。"]
+  ],
+  "鼠标垫": [
+    ["mouse pad", "", "垫在电脑鼠标下面的垫子。"],
+    ["mouse mat", "", "同一种垫子，英式英语常用。"]
+  ],
+  "充电宝|移动电源": [
+    ["power bank", "charger", "自带电池、可以随身给手机充电的设备。也常说 portable charger。"]
+  ],
+  "数据线|数据传输线": [
+    ["data cable", "cable", "连接设备并传输数据的线；知道接口时可具体说 USB cable 或 USB-C cable。"]
+  ],
+  "骑行头盔|自行车头盔|单车头盔": [
+    ["cycling helmet", "helmet", "骑自行车时戴的头盔。也可说 bike helmet。"]
+  ],
+  "浴帘|淋浴帘": [
+    ["shower curtain", "curtain", "浴缸或淋浴区旁边用来挡水的帘子。"]
+  ],
+  "行李箱|旅行箱": [
+    ["suitcase", "", "出门旅行时装衣物、随身携带或托运的箱子。"],
+    ["trunk", "", "可以指大而结实的旅行箱。在美式英语里，汽车的行李箱也叫 trunk。"]
+  ],
+  "泳圈|游泳圈|游泳环": [
+    ["swim ring", "float", "游泳时套在身上的充气圆环。也可以说 inflatable swim ring。"]
+  ],
+  "护膝": [
+    ["knee pads", "pad", "运动、跪地工作时用来缓冲碰撞的护膝。一个是 a knee pad。"],
+    ["knee brace", "brace", "强调支撑、稳定膝关节的护具。"]
+  ]
+}
