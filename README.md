@@ -6,13 +6,13 @@ The Python builder reads bilingual definitions and marked collocations from loca
 
 ## 下载桌面版 · Download
 
-[打开最新版本下载页](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest) ，在 **Assets** 里选择适合自己电脑的文件。应用自带运行环境，全部处理都在本机完成。
+[打开最新版本下载页](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest)，在 **Assets** 里选择适合自己电脑的文件。应用自带运行环境，全部处理都在本机完成。
 
 | 电脑 | 下载文件 |
 | --- | --- |
-| Mac，M 系列芯片 | `EuDic-Reverse-Lookup-Mac-Apple-Silicon.zip` |
-| Mac，Intel 芯片 | `EuDic-Reverse-Lookup-Mac-Intel.zip` |
-| Windows，64 位 Intel / AMD | `EuDic-Reverse-Lookup-Windows-x64.exe` |
+| Mac，M 系列芯片 | [直接下载 ZIP](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest/download/EuDic-Reverse-Lookup-Mac-Apple-Silicon.zip) |
+| Mac，Intel 芯片 | [直接下载 ZIP](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest/download/EuDic-Reverse-Lookup-Mac-Intel.zip) |
+| Windows，64 位 Intel / AMD | [直接下载 EXE](https://github.com/JamesWeng0428/eudic-reverse-lookup/releases/latest/download/EuDic-Reverse-Lookup-Windows-x64.exe) |
 
 1. Mac 先解压，再双击 **EuDic Reverse Lookup**。Windows 直接双击下载的应用。
 2. 点击 **选择词库文件夹并生成**，选自己的词库目录。子文件夹会一起扫描。支持下表三种双解 MDX 版式，有其中一本即可。改过名的文件会抽查前 512 个词条识别版式。
@@ -20,7 +20,7 @@ The Python builder reads bilingual definitions and marked collocations from loca
 
 默认保存位置是「下载」，也可以在窗口中更改。重复生成会另存一份，保留旧文件。查到哪些表达取决于你选的词库，点开英文词条需要在欧路中启用对应的原词库。
 
-The Mac builds are ad-hoc signed and have not been notarized by Apple. If macOS blocks the first launch, check the download source and use the per-app option described in [Apple’s instructions](https://support.apple.com/en-us/102445). The Windows build does not have a publisher signing certificate.
+Mac 版采用本地签名，尚未经过 Apple 公证。如果首次打开时 macOS 提示无法验证开发者，请先确认文件来自本项目，再参阅 [Apple 的单个应用打开说明](https://support.apple.com/zh-cn/102445)。Windows 版尚无发布者签名，首次运行时也可能出现系统提示。
 
 ## Try the demo
 
