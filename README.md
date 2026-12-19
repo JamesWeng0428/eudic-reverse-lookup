@@ -2,7 +2,7 @@
 
 Which English word would you use for 纸巾? EuDic Reverse Lookup adds a Chinese search entry to EuDic. Search for 纸巾 to see **tissue** for blowing your nose, **napkin** at the dinner table, and **paper towel** for a kitchen spill. Select a word to open its English entry in your installed dictionaries.
 
-The macOS and Windows app detects supported bilingual MDX formats in your dictionary folder and builds a file you can import into EuDic. It indexes definitions and marked collocations. It ranks direct matches and related terms separately. A small set of hand-written notes explains everyday distinctions, including quilt, duvet, and comforter. When a phrase has no entry of its own, the link shows which headword it opens. Everything runs locally.
+The macOS and Windows app detects supported bilingual MDX formats in your dictionary folder and builds a file you can import into EuDic. It indexes definitions and marked collocations. It ranks direct matches and related terms separately. Hand-written notes explain everyday distinctions, including quilt, duvet, and comforter. When a phrase has no entry of its own, the link shows which headword it opens. Everything runs locally.
 
 ## 下载桌面版 · Download
 
@@ -52,8 +52,31 @@ Import the generated **中文反查.mdx** through EuDic’s dictionary manager a
 
 ## Coverage and tests
 
-Version 1.1 read eight local MDX files and indexed the five containing recognizable English–Chinese definitions. The resulting index contains 154,508 Chinese entries, including all 134,535 from version 1.0. All 106 reference queries passed; all 276,459 links in that build were checked against the accepted dictionaries. Other collections will produce different results.
+### 本地源码版 · Current source
 
-Run `python -m unittest discover -s tests` in a development environment to exercise mixed layouts with original fixtures. The 106-query benchmark in `test_index.py` is specific to the reference collection. For a smaller collection, try looking up a Chinese definition from one of the files marked **已采用** and opening its English headword.
+本次扩充覆盖 212 组选词提示、471 种中文查法。查「被子」可以比较 **quilt**、**duvet** 和 **comforter**。查「网线」时会先看到 **Ethernet cable** 和 **network cable**。如果原词典只有 **cable** 这个词头，页面会标出「查 cable」。这些更新需要用当前源码或包含这批更新的桌面版重新生成词库。已导入的 MDX 不会自动更新。
+
+The reference collection has eight MDX files, five of which contain usable English–Chinese definitions. Results vary with the installed dictionaries. The download links above point to the latest published release.
+
+| Reference build | Chinese entries | English links | Queries passed on that build’s original test set |
+| --- | ---: | ---: | ---: |
+| v1.1 | 154,508 | 276,459 | 106 / 106 |
+| Current source | 154,744 | 276,948 | 410 / 410 |
+
+On the same 410 queries, the v1.1 index passed 262 and the current index passed 410. The new build kept all 154,508 previous entries, added 236 and provided new usage notes for 158 existing queries. Equally ranked related definitions now follow source order, so repeated builds select the same wording. The checks cover every usage group plus 178 queries outside the hand-written notes. They test visible results, selected first choices, usage hints and link destinations. The full audit also checks for repeated labels and links to missing headwords.
+
+Run the unit tests with the project dependencies installed. They use original fixtures and need no external dictionaries.
+
+```sh
+python -m unittest discover -s tests
+```
+
+For the reference collection, run the following after building the index. Omit `--previous` if you have no earlier export.
+
+```sh
+uv run test_index.py "中文反查.mdx" --sources "$HOME/词典" --previous "旧版中文反查.mdx"
+```
+
+For another collection, some benchmark terms may be missing. Try a Chinese definition from a file marked **已采用** and open the English headword. To add a usage group, put its Chinese names in one key separated by `|` in `用法补充.json`. Each row contains the displayed English expression, an optional fallback headword (use `""` for none), and a usage note. Add at least one representative query to `test_index.py`. The builder only offers an expression if the expression or its fallback exists in an accepted dictionary.
 
 The desktop packaging recipe and bundled component notices are in `packaging/`. The MDX reader includes GPL-3.0 code and its source is included with the desktop applications. The MIT license covers the code and original usage notes in this repository. Supply your own dictionaries. Publisher dictionaries and generated indexes containing their text are excluded from the release.

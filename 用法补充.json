@@ -129,5 +129,690 @@
   "护膝": [
     ["knee pads", "pad", "运动、跪地工作时用来缓冲碰撞的护膝。一个是 a knee pad。"],
     ["knee brace", "brace", "强调支撑、稳定膝关节的护具。"]
+  ],
+  "杯子": [
+    ["cup", "", "喝茶或咖啡用的杯子，常带杯柄。点一杯咖啡可以说 a cup of coffee。"],
+    ["glass", "", "喝水、果汁等用的玻璃杯。餐厅里要一杯水可说 a glass of water。"],
+    ["mug", "", "有柄、杯身较深的马克杯，常用来喝咖啡或热茶。"]
+  ],
+  "被子": [
+    ["quilt", "", "绗缝被。表面能看到固定各层布料的缝线，拼布被也常叫 quilt。"],
+    ["duvet", "", "蓬松的被芯，通常装进可拆洗的被套里。被套叫 duvet cover。"],
+    ["comforter", "", "美式英语里常指带填充物、可以直接盖的厚被子，外层常有花色。"]
+  ],
+  "床单|床单子": [
+    ["sheet", "", "铺床用的一层布。一套床单可说 a set of sheets。"],
+    ["fitted sheet", "sheet", "边缘有松紧带，包住床垫四角的床笠。"],
+    ["flat sheet", "sheet", "没有松紧带的平床单，也可铺在身体和被子之间。"]
+  ],
+  "床笠|松紧床单": [
+    ["fitted sheet", "sheet", "四角或整圈带松紧带，能把床垫包住。买时要看床垫厚度。"]
+  ],
+  "抱枕|靠枕|沙发靠垫": [
+    ["throw pillow", "pillow", "沙发或床上摆的小抱枕，美式家居用品里常见。"],
+    ["cushion", "", "沙发上用来靠背或坐的软垫，英式英语里也常指抱枕。"]
+  ],
+  "地毯": [
+    ["carpet", "", "常指铺满房间的地毯，如 wall-to-wall carpet。"],
+    ["rug", "", "可以单独铺在茶几下、床边的一块地毯。"]
+  ],
+  "地垫|脚垫": [
+    ["mat", "", "铺在一小块地面上用来擦脚、防滑等的垫子。"],
+    ["doormat", "mat", "门口蹭掉鞋底泥沙用的垫子。"],
+    ["bath mat", "mat", "浴缸或淋浴区旁的吸水垫，也可指浴缸内的防滑垫。"]
+  ],
+  "衣架|挂衣架": [
+    ["hanger", "", "挂一件衣服用的衣架。跟店员要几个可以说 Could I have a few hangers?"],
+    ["clothes hanger", "hanger", "明确指挂衣服用的衣架。"],
+    ["coat rack", "rack", "可以挂好几件外套的立式或壁挂式衣帽架。"]
+  ],
+  "晾衣架|晒衣架|晾衣服的架子": [
+    ["drying rack", "rack", "把洗好的衣服摊开晾干的架子。也可说 clothes drying rack。"],
+    ["clothes horse", "", "常指能折叠的室内晾衣架，英式英语里常见。"]
+  ],
+  "洗衣液|洗衣精": [
+    ["liquid laundry detergent", "detergent", "液体洗衣剂。超市货架上的 laundry detergent 泛指洗衣剂。"]
+  ],
+  "洗衣粉": [
+    ["washing powder", "detergent", "粉状洗衣剂，英式英语常用。"],
+    ["powdered laundry detergent", "detergent", "强调是粉末状，和瓶装洗衣液区分。"]
+  ],
+  "烘干机|干衣机|烘衣机": [
+    ["dryer", "", "美式英语里洗衣机和干衣机常一起说 washer and dryer。"],
+    ["tumble dryer", "dryer", "靠滚筒翻转衣服的干衣机，英式英语常用。"]
+  ],
+  "吸尘器": [
+    ["vacuum cleaner", "", "清理地板和地毯灰尘的家用电器。"],
+    ["vacuum", "", "日常口语里的简称，也可以作动词，表示用吸尘器打扫。"]
+  ],
+  "垃圾桶|垃圾箱": [
+    ["trash can", "", "美式英语常用，家里、街边的垃圾桶都可以这样说。"],
+    ["garbage can", "", "北美也常用来指垃圾桶，尤其是装生活垃圾的桶。"],
+    ["bin", "", "英式英语里常用的简称。扔进垃圾桶可以说 put it in the bin。"],
+    ["dustbin", "", "英式英语里常指放在户外收集生活垃圾的大桶。"]
+  ],
+  "垃圾袋|垃圾塑料袋": [
+    ["trash bag", "bag", "美式英语里装垃圾的袋子。换袋子可以说 put in a new trash bag。"],
+    ["garbage bag", "bag", "北美也常这样说，常指装生活垃圾的大袋子。"],
+    ["bin bag", "bag", "英式英语常用，套在垃圾桶里装垃圾的袋子。"]
+  ],
+  "回收桶|回收箱|可回收垃圾桶": [
+    ["recycling bin", "bin", "收集可回收物的桶。纸张回收箱可以说 paper recycling bin。"]
+  ],
+  "水龙头": [
+    ["faucet", "", "美式英语常用。关上水龙头可以说 turn off the faucet。"],
+    ["tap", "", "英式英语常用。自来水叫 tap water。"]
+  ],
+  "洗手池|洗脸池|洗脸盆|洗手盆": [
+    ["sink", "", "美式英语里浴室和厨房的水池都可以叫 sink，浴室里的是 bathroom sink。"],
+    ["washbasin", "basin", "专门洗脸、洗手的盆，英式英语里常见。"]
+  ],
+  "厕所|卫生间|洗手间": [
+    ["restroom", "", "在美国公共场所问路常说 Where’s the restroom?"],
+    ["bathroom", "", "在美国家里做客时常说 Can I use the bathroom?"],
+    ["toilet", "", "英式英语常指厕所，也可以指马桶本身。"]
+  ],
+  "马桶|坐便器|座便器": [
+    ["toilet", "", "指整个马桶。冲马桶可以说 flush the toilet。"],
+    ["toilet bowl", "toilet", "指马桶里面盛水的碗状部分。"]
+  ],
+  "马桶刷|厕所刷": [
+    ["toilet brush", "brush", "刷洗马桶内壁的长柄刷。"]
+  ],
+  "马桶搋子|马桶吸|皮搋子|马桶吸盘": [
+    ["plunger", "", "疏通马桶或水槽的吸盘工具。要说清用途可以说 toilet plunger。"]
+  ],
+  "免洗洗手液|免洗手消毒液|洗手消毒液": [
+    ["hand sanitizer", "sanitizer", "抹在手上揉开、无须用水冲洗的清洁用品。英式拼写也作 hand sanitiser。"]
+  ],
+  "棉签|棉花棒": [
+    ["cotton swab", "swab", "美式英语常用，指一端或两端带棉花的小棒。"],
+    ["cotton bud", "", "英式英语常用。一盒可说 a box of cotton buds。"]
+  ],
+  "毛巾": [
+    ["towel", "", "擦干用的毛巾。酒店里多要一条可说 Could I get another towel?"],
+    ["bath towel", "towel", "洗完澡擦身体用的大浴巾。"],
+    ["hand towel", "towel", "洗手池旁擦手的小毛巾。"],
+    ["washcloth", "cloth", "美式英语里指打湿后洗脸、洗身体用的小方巾。"]
+  ],
+  "牙线棒|牙线签": [
+    ["floss pick", "floss", "塑料小柄上绷着一段牙线。也叫 dental floss pick。"]
+  ],
+  "发圈|头绳|扎头发的皮筋": [
+    ["hair tie", "tie", "扎马尾用的弹性发圈。"],
+    ["scrunchie", "", "外面包着一圈褶皱布料的发圈。"]
+  ],
+  "锅|锅子": [
+    ["pot", "", "锅身较深，适合煮汤或煮面。一锅汤可以说 a pot of soup。"],
+    ["pan", "", "常指较浅、带把的锅。说煎鸡蛋用的锅可以用 frying pan。"],
+    ["wok", "", "锅壁倾斜、适合大火翻炒的炒锅。"]
+  ],
+  "平底锅|煎锅|平底煎锅": [
+    ["frying pan", "pan", "煎蛋、煎肉用的浅锅。"],
+    ["skillet", "pan", "美式英语常用，铸铁煎锅叫 cast-iron skillet。"]
+  ],
+  "奶锅|小汤锅": [
+    ["saucepan", "pan", "有长柄、锅壁较高的小锅，常用来热牛奶或做酱汁。"]
+  ],
+  "电饭煲|电饭锅": [
+    ["rice cooker", "cooker", "煮饭用的电器。内锅可以说 the inner pot of a rice cooker。"]
+  ],
+  "水壶": [
+    ["kettle", "", "烧水的壶，电热水壶叫 electric kettle。"],
+    ["water bottle", "bottle", "上课、运动或出门随身带的水壶。"],
+    ["watering can", "", "有长壶嘴、用来浇花的水壶。"]
+  ],
+  "烧水壶|烧水的壶": [
+    ["kettle", "", "放在炉灶上或通电烧水的壶。烧壶水泡茶可以说 put the kettle on。"]
+  ],
+  "电水壶|电热水壶|电热壶|电烧水壶|热水壶": [
+    ["electric kettle", "kettle", "插电烧水的壶，常见于酒店房间或办公室。"]
+  ],
+  "保温杯|随行杯": [
+    ["travel mug", "mug", "带盖、方便通勤路上喝热饮的杯子。"],
+    ["insulated cup", "cup", "强调杯身有隔热层，能保温或保冷。"]
+  ],
+  "保温瓶|保温壶|暖水瓶|热水瓶": [
+    ["vacuum flask", "flask", "用真空隔层保温的瓶子，英式英语常用。"],
+    ["Thermos", "flask", "保温瓶品牌名，日常也有人用来泛指保温瓶。"]
+  ],
+  "杯盖|杯子盖": [
+    ["lid", "", "盖在杯口的盖子。点咖啡时可以说 Could I get a lid for this?"]
+  ],
+  "砧板|菜板|案板|切菜板": [
+    ["cutting board", "board", "美式英语里切菜、切肉用的板。"],
+    ["chopping board", "board", "英式英语常用，指厨房里切食材用的板。"]
+  ],
+  "菜刀|厨房刀": [
+    ["kitchen knife", "knife", "厨房用刀的统称。"],
+    ["cleaver", "knife", "刀身宽大、接近长方形的刀。中式菜刀可以说 Chinese cleaver。"],
+    ["chef's knife", "knife", "西式厨房里常用的尖头、宽刃主厨刀。"]
+  ],
+  "筷子": [
+    ["chopsticks", "chopstick", "通常用复数。一双筷子是 a pair of chopsticks。"]
+  ],
+  "漏勺|漏匙": [
+    ["slotted spoon", "spoon", "勺面有孔或长缝，捞食物时能沥掉汤汁。"],
+    ["strainer", "", "如果是用金属网过滤汤汁的工具，也可以说 mesh strainer。"]
+  ],
+  "盘子": [
+    ["plate", "", "每个人面前盛饭菜的平盘。多拿一个盘子可以说 grab another plate。"],
+    ["dish", "", "盛菜上桌的器皿，形状不限，也可以指一道菜。"],
+    ["saucer", "", "放在茶杯或咖啡杯下面的小碟子。"]
+  ],
+  "餐具": [
+    ["tableware", "", "餐桌上用的碗、盘、杯及刀叉等的统称。"],
+    ["cutlery", "", "主要指刀、叉、勺等进餐工具，英式英语常用。"],
+    ["flatware", "", "美式英语里常指一套餐刀、餐叉和勺子。"]
+  ],
+  "饭盒|便当盒": [
+    ["lunch box", "box", "装好一顿饭带去学校或上班用的盒子。"],
+    ["lunchbox", "box", "也常写成一个词。自带午餐可以说 pack a lunch。"]
+  ],
+  "保鲜盒|储鲜盒|食品储存盒": [
+    ["food storage container", "container", "在冰箱里收纳食物或剩菜的盒子。"],
+    ["airtight container", "container", "强调盖紧后密封，适合说要隔绝空气的容器。"]
+  ],
+  "保鲜袋|食品保鲜袋": [
+    ["food storage bag", "bag", "厨房里装食物、分装剩菜用的袋子。"],
+    ["freezer bag", "bag", "适合放进冷冻室的食品袋，通常比普通保鲜袋厚。"]
+  ],
+  "密封袋|自封袋|拉链袋": [
+    ["resealable bag", "bag", "打开后还能重新封口的袋子。"],
+    ["zip-top bag", "bag", "袋口有一条可以压合或拉合的封条。"]
+  ],
+  "锡纸|铝箔|铝箔纸|锡箔纸": [
+    ["aluminum foil", "foil", "美式英语里指厨房包食物、垫烤盘的铝箔。一卷叫 a roll of aluminum foil。"],
+    ["aluminium foil", "foil", "英式拼写。上下文明确时也可以直接说 foil。"]
+  ],
+  "烘焙纸|烤箱纸|烤盘纸": [
+    ["parchment paper", "parchment", "美式英语常用，烘焙时用来垫烤盘的防粘纸。"],
+    ["baking paper", "paper", "英国的烘焙食谱中常用这个说法。"]
+  ],
+  "烤盘": [
+    ["baking sheet", "sheet", "美式英语里常指烤饼干、烤蔬菜用的平烤盘。"],
+    ["baking tray", "tray", "英式英语常用，通常指带浅边的烤盘。"]
+  ],
+  "量勺|量匙": [
+    ["measuring spoon", "spoon", "按配方量取小份食材的勺子。一套叫 a set of measuring spoons。"]
+  ],
+  "开瓶器": [
+    ["bottle opener", "opener", "撬开汽水瓶、啤酒瓶金属瓶盖的工具。"],
+    ["corkscrew", "", "旋进葡萄酒软木塞再拔出的开瓶器。"]
+  ],
+  "洗洁精|洗碗液|洗洁灵": [
+    ["dish soap", "soap", "美式口语里指手洗碗盘用的洗洁精。"],
+    ["dishwashing liquid", "detergent", "瓶身上常见的液体洗碗剂名称。"],
+    ["washing-up liquid", "detergent", "英式英语里手洗餐具用的洗洁精。"]
+  ],
+  "抹布|清洁布": [
+    ["cleaning cloth", "cloth", "擦桌子、台面等用的清洁布。"],
+    ["dishcloth", "cloth", "厨房里洗碗或擦台面用的布。"],
+    ["rag", "", "常指拿来擦脏东西的旧布。"]
+  ],
+  "百洁布|洗碗海绵": [
+    ["scouring pad", "pad", "有粗糙表面，用来擦掉锅上顽固污渍的清洁垫。"],
+    ["sponge", "", "软而吸水的海绵。厨房用的可以说 kitchen sponge。"]
+  ],
+  "插座|电源插座|墙上插座": [
+    ["outlet", "", "美式英语常用。找地方充电可以问 Is there an outlet nearby?"],
+    ["socket", "", "英式英语常用，强调电源插座可以说 power socket。"]
+  ],
+  "插排|排插|插线板|接线板|拖线板|多孔插座|电源插排": [
+    ["power strip", "socket", "能同时接多个插头的条形插座。带防浪涌功能的也常叫 surge protector。"]
+  ],
+  "延长线|电源延长线|延长电源线": [
+    ["extension cord", "cord", "美式英语里用来把电源接到更远处的线，末端可以只有一个插口。"],
+    ["extension lead", "lead", "英式英语的常用说法。"]
+  ],
+  "转接头|转换头|转接器|转换插头|插头转换器": [
+    ["adapter", "", "用来连接两种不同接口的配件。旅行插头转换器叫 travel adapter。"],
+    ["adaptor", "", "同一个词的另一种拼写，英式英语里也常见。"]
+  ],
+  "充电头|充电插头|充电器头": [
+    ["wall charger", "charger", "直接插在墙上、另一端接充电线的充电器。"],
+    ["power adapter", "adapter", "强调供电和转换电压的电源适配器。"]
+  ],
+  "电源适配器|电源转换器": [
+    ["power adapter", "adapter", "为设备供电的适配器，笔记本电脑用的可说 laptop power adapter。"]
+  ],
+  "充电线|手机充电线|充电电缆": [
+    ["charging cable", "cable", "给设备充电的线。只要线时可以说 I just need the cable."]
+  ],
+  "USB线|USB数据线": [
+    ["USB cable", "cable", "用 USB 接口连接设备的线。两端都是 USB-C 时可以说 USB-C to USB-C cable。"]
+  ],
+  "电源线|电源连接线": [
+    ["power cord", "cord", "美式英语常用，指把设备连到电源的线。"],
+    ["power cable", "cable", "也常指显示器、电脑等的供电线。"]
+  ],
+  "网线|以太网线|网络线|网络电缆": [
+    ["Ethernet cable", "cable", "连接电脑和路由器等设备的有线网络线。"],
+    ["network cable", "cable", "网络连接线的泛称，未指定具体接口或网络类型。"]
+  ],
+  "耳机": [
+    ["headphones", "", "听音乐用的耳机，常指头戴式。一副叫 a pair of headphones。"],
+    ["earbuds", "earbud", "左右耳各戴一只的小耳机，真无线耳机常说 wireless earbuds。"],
+    ["headset", "", "常指带麦克风、用来通话或开会的耳机。"]
+  ],
+  "耳塞|隔音耳塞": [
+    ["earplugs", "earplug", "睡觉、防噪声或游泳时塞进耳朵的耳塞。一副是 a pair of earplugs。"]
+  ],
+  "无线耳机|蓝牙耳机": [
+    ["wireless earbuds", "earbud", "左右分开的无线耳机，常配一个充电盒。"],
+    ["wireless headphones", "headphones", "无线耳机的通称，也常指头戴式。蓝牙连接可以说 Bluetooth headphones。"]
+  ],
+  "移动硬盘|外接硬盘|外置硬盘": [
+    ["external hard drive", "hard drive", "通过数据线等接到电脑外部的硬盘，常用来备份文件。"]
+  ],
+  "U盘|优盘|闪存盘|随身碟": [
+    ["USB flash drive", "flash drive", "插到电脑 USB 接口上拷文件的小型存储设备，常简称 flash drive。"],
+    ["USB stick", "stick", "也指 U 盘，英式英语里常听到。"],
+    ["thumb drive", "drive", "强调像拇指一样小，美式口语里常见。"]
+  ],
+  "笔记本": [
+    ["notebook", "", "写字、记课堂笔记用的本子。"],
+    ["laptop", "", "如果指能带着走的电脑，日常可以说 laptop。"]
+  ],
+  "笔记本电脑|笔电|手提电脑": [
+    ["laptop", "", "便携式电脑。比如 I left my laptop at home."],
+    ["notebook computer", "notebook", "在产品介绍和规格表中也常见。"]
+  ],
+  "台式机|台式电脑|台式计算机": [
+    ["desktop computer", "desktop", "放在桌上用的电脑，常简称 desktop。"]
+  ],
+  "显示器|电脑显示器": [
+    ["monitor", "", "接在电脑上的独立显示器。外接显示器可以说 external monitor。"],
+    ["display", "", "泛指显示画面的设备或屏幕，也可以是笔记本电脑的内置屏幕。"]
+  ],
+  "摄像头": [
+    ["webcam", "", "连到电脑或内置在电脑里，用来视频通话的摄像头。"],
+    ["security camera", "camera", "安装在门口等位置用来监控的摄像头。"]
+  ],
+  "手机壳|手机保护壳|手机套": [
+    ["phone case", "case", "套在手机背面和边缘的保护壳。买时可以说 a case for my phone。"]
+  ],
+  "手机膜|屏幕保护膜|手机贴膜": [
+    ["screen protector", "protector", "贴在屏幕上的保护膜。钢化玻璃材质的叫 tempered glass screen protector。"]
+  ],
+  "钢化膜|钢化玻璃膜": [
+    ["tempered glass screen protector", "protector", "贴在手机或平板屏幕上、防刮的钢化玻璃保护片。"]
+  ],
+  "手机支架|手机架": [
+    ["phone stand", "stand", "放在桌面上把手机支起来的架子。"],
+    ["phone mount", "mount", "把手机固定在车把或汽车仪表盘等位置的支架。"]
+  ],
+  "音箱|音响箱|扬声器": [
+    ["speaker", "", "播放声音的设备。蓝牙音箱可以说 Bluetooth speaker。"],
+    ["loudspeaker", "", "也指扬声器，尤其常见于广播或扩音场景。"]
+  ],
+  "圆珠笔|原子笔": [
+    ["ballpoint pen", "ballpoint", "笔尖靠小滚珠出墨的笔，通常指油性圆珠笔。"],
+    ["ballpoint", "", "口语中常省去 pen。"]
+  ],
+  "中性笔|中性水笔": [
+    ["gel pen", "pen", "使用凝胶墨水的笔，文具包装上常见 gel ink。"]
+  ],
+  "钢笔|自来水笔": [
+    ["fountain pen", "pen", "有金属笔尖、用墨囊或上墨器供墨的笔。"]
+  ],
+  "自动铅笔|活动铅笔": [
+    ["mechanical pencil", "pencil", "装铅芯、可以按动或旋转出芯的铅笔。"],
+    ["propelling pencil", "pencil", "英式英语里也这样说。"]
+  ],
+  "记号笔|马克笔": [
+    ["marker", "", "笔头较粗，用来写标记或绘图的笔。油性不易擦除的常说 permanent marker。"],
+    ["marker pen", "marker", "也指记号笔，英式英语常见。"]
+  ],
+  "白板笔|可擦白板笔": [
+    ["dry-erase marker", "marker", "美式英语里能在白板上写字、干擦掉的笔。"],
+    ["whiteboard marker", "marker", "直接说明是白板上用的记号笔。"]
+  ],
+  "订书钉|订书针|订书机钉": [
+    ["staple", "", "一枚订书钉。说用完了可以说 We’re out of staples."]
+  ],
+  "长尾夹|燕尾夹|凤尾夹": [
+    ["binder clip", "clip", "黑色夹身、两边有可翻折金属柄的文件夹子。"]
+  ],
+  "便签|便签纸": [
+    ["sticky note", "note", "背面有一条胶、能贴在屏幕边上的小纸条。"],
+    ["notepad", "", "一小本随手记事的纸，可以没有背胶。"]
+  ],
+  "打孔器|打孔机": [
+    ["hole punch", "punch", "给纸张打孔的文具。打三个孔的叫 three-hole punch。"]
+  ],
+  "图钉|按钉": [
+    ["thumbtack", "", "美式英语里按进软木板、用来固定纸张的小钉子。"],
+    ["pushpin", "", "常指有突出塑料头、方便拿捏的图钉。"],
+    ["drawing pin", "pin", "英式英语里图钉的常用说法。"]
+  ],
+  "透明胶带|透明胶": [
+    ["clear tape", "tape", "透明的粘贴胶带。要一卷可以说 a roll of clear tape。"],
+    ["sticky tape", "tape", "英式英语常用，泛指一面带胶的胶带。"]
+  ],
+  "双面胶|双面胶带": [
+    ["double-sided tape", "tape", "两面都能粘的胶带，贴照片或海报时常用。"]
+  ],
+  "封箱胶|封箱胶带|打包胶带": [
+    ["packing tape", "tape", "封纸箱用的宽胶带。"]
+  ],
+  "固体胶|固体胶棒|胶棒": [
+    ["glue stick", "glue", "常指像口红一样旋出来、用来粘纸的固体胶，也可指热熔胶棒。"]
+  ],
+  "纸箱|纸箱子|纸板箱": [
+    ["cardboard box", "box", "搬家或寄快递用的硬纸箱。搬家箱也可以说 moving box。"]
+  ],
+  "钥匙扣|钥匙圈": [
+    ["key ring", "ring", "把几把钥匙串在一起的金属圈。"],
+    ["key chain", "chain", "挂钥匙的链子或带装饰的小挂件。"]
+  ],
+  "书包|学生书包": [
+    ["schoolbag", "bag", "上学装课本和文具的书包，形状不限。"],
+    ["backpack", "", "如果说的是双肩背的书包，日常可以这样说。"]
+  ],
+  "单肩包|单肩背包": [
+    ["shoulder bag", "bag", "带子搭在一侧肩上的包。"]
+  ],
+  "斜挎包|斜背包": [
+    ["crossbody bag", "bag", "肩带斜着跨过胸前，包在身体另一侧。"],
+    ["messenger bag", "bag", "常指有大翻盖、能放文件或电脑的斜挎包。"]
+  ],
+  "帆布包|帆布袋": [
+    ["canvas bag", "bag", "强调材质是帆布，大小和款式不限。"],
+    ["canvas tote bag", "tote bag", "常见的敞口帆布手提袋，有两根提带。"]
+  ],
+  "钱包": [
+    ["wallet", "", "装现金和卡片的钱包，可以折叠，也可以是长款。"],
+    ["purse", "", "英式英语常指装钱的小包。美式英语常指手提包。"]
+  ],
+  "拖鞋": [
+    ["slippers", "slipper", "居家穿的拖鞋，常说 a pair of slippers。"],
+    ["slides", "slide", "脚背上横着一条宽带的露趾拖鞋，常见于泳池边。"],
+    ["flip-flops", "flip-flop", "带子从脚趾缝穿过的人字拖。"]
+  ],
+  "运动鞋|球鞋": [
+    ["sneakers", "sneaker", "美式英语里日常穿的运动鞋。一双是 a pair of sneakers。"],
+    ["trainers", "trainer", "英式英语里常用的说法。"]
+  ],
+  "跑鞋|跑步鞋": [
+    ["running shoes", "shoe", "专门跑步用的鞋。试鞋时可说 I’m looking for running shoes."]
+  ],
+  "裤子|长裤": [
+    ["pants", "", "美式英语里指长裤，在英国也常指内裤。"],
+    ["trousers", "", "英式英语里指长裤，美式英语里也可以指较正式的长裤。"]
+  ],
+  "短裤": [
+    ["shorts", "", "穿在外面的短裤，用复数。一条短裤是 a pair of shorts。"]
+  ],
+  "T恤|T恤衫|短袖T恤": [
+    ["T-shirt", "shirt", "常见的休闲套头上衣。强调短袖可说 short-sleeved T-shirt。"]
+  ],
+  "卫衣": [
+    ["sweatshirt", "", "休闲运动上衣，可以带帽或不带帽。圆领卫衣叫 crewneck sweatshirt。"],
+    ["hoodie", "", "特指带帽子的卫衣。"]
+  ],
+  "连帽衫|连帽卫衣|帽衫": [
+    ["hoodie", "", "带帽子的卫衣。拉链款常叫 zip-up hoodie。"],
+    ["hooded sweatshirt", "sweatshirt", "写在商品描述里也很常见。"]
+  ],
+  "毛衣": [
+    ["sweater", "", "美式英语常用，泛指针织毛衣。"],
+    ["jumper", "", "英式英语里常指套头毛衣。"],
+    ["cardigan", "", "前面能敞开、通常有扣子的针织开衫。"]
+  ],
+  "外套": [
+    ["jacket", "", "通常较短，常穿在衬衫或卫衣外面。"],
+    ["coat", "", "常指更厚或更长的大衣。冬天穿的大衣可以说 winter coat。"]
+  ],
+  "羽绒服|羽绒衣|羽绒外套": [
+    ["down jacket", "jacket", "填充物是羽绒的夹克。"],
+    ["puffer jacket", "jacket", "强调一格格鼓起来的蓬松外形，填充物也可能是化纤。"]
+  ],
+  "裙子": [
+    ["skirt", "", "从腰部往下穿的半身裙。"],
+    ["dress", "", "上衣和裙摆连成一件的连衣裙。"]
+  ],
+  "半身裙|半截裙": [
+    ["skirt", "", "单独穿在下身的裙子。一条长裙可以说 a long skirt。"]
+  ],
+  "帽子": [
+    ["hat", "", "帽子的泛称，也常指四周都有帽檐的帽子。"],
+    ["cap", "", "常指前面有帽舌的帽子，如 baseball cap。"],
+    ["beanie", "", "贴头的针织帽，通常没有帽檐。"]
+  ],
+  "毛线帽|针织帽|冷帽": [
+    ["beanie", "hat", "贴着头戴的针织便帽，也可以说 knit hat。"]
+  ],
+  "手套": [
+    ["gloves", "glove", "通常指五根手指各自分开的手套。一双叫 a pair of gloves。"],
+    ["mittens", "mitten", "只有拇指分开、另外四指套在一起的连指手套。"]
+  ],
+  "眼镜": [
+    ["glasses", "glass", "日常说的眼镜，通常用复数。一副眼镜是 a pair of glasses。"],
+    ["eyeglasses", "", "美式英语里更明确地指戴在脸上的眼镜。"],
+    ["spectacles", "spectacle", "较正式的说法，口语里有时简称 specs。"]
+  ],
+  "眼镜盒|眼镜包": [
+    ["glasses case", "case", "收纳和保护眼镜的盒子或硬壳包。"]
+  ],
+  "隐形眼镜|隐形眼镜片": [
+    ["contact lens", "lens", "单片隐形眼镜。说戴隐形眼镜常用复数 wear contact lenses。"],
+    ["contacts", "contact", "口语里常用的简称，如 I’m wearing contacts today."]
+  ],
+  "行李": [
+    ["luggage", "", "出行携带的箱包的统称，通常不可数。一件行李可说 a piece of luggage。"],
+    ["baggage", "", "也泛指行李，在机场标识里常见，如 baggage claim。"]
+  ],
+  "随身行李|手提行李|随身携带的行李": [
+    ["carry-on luggage", "luggage", "美式英语里带进客舱的行李。单独说一件可说 a carry-on。"],
+    ["hand luggage", "luggage", "英式英语常用，指随身带上飞机的行李。"]
+  ],
+  "托运行李|托运的行李": [
+    ["checked baggage", "baggage", "办完托运、放进货舱的行李，常见于航空公司说明。"],
+    ["checked luggage", "luggage", "日常也这样说。托运一件行李可以说 check a bag。"]
+  ],
+  "登机箱|随身行李箱": [
+    ["carry-on suitcase", "suitcase", "打算随身带进客舱的旅行箱。"],
+    ["carry-on", "", "美式口语里一件随身行李，也可以指包。"]
+  ],
+  "拉杆箱|带轮行李箱": [
+    ["rolling suitcase", "suitcase", "可以拉着走的带轮行李箱，也叫 wheeled suitcase。"]
+  ],
+  "登机牌|登机证": [
+    ["boarding pass", "pass", "过登机口时出示的纸质或电子凭证。机票叫 plane ticket。"],
+    ["boarding card", "card", "另一种说法，英式英语里常见。"]
+  ],
+  "机票|飞机票": [
+    ["plane ticket", "ticket", "日常说订一张机票可以说 book a plane ticket。"],
+    ["airline ticket", "ticket", "也指机票，常见于订票或报销材料。"]
+  ],
+  "单程票|单程车票": [
+    ["one-way ticket", "ticket", "只买去程的票。买票可说 One way, please."],
+    ["single ticket", "ticket", "英式英语里买火车票等常用，也可以简称 a single。"]
+  ],
+  "往返票|来回票": [
+    ["round-trip ticket", "ticket", "美式英语里包含去程和返程的票。"],
+    ["return ticket", "ticket", "英式英语常指往返票。在其他语境里也可能单指返程票。"]
+  ],
+  "安检|安全检查": [
+    ["security check", "security", "指检查这道程序。说排队过安检可以用 go through security。"],
+    ["security checkpoint", "checkpoint", "接受安检的具体地点，例如机场安检口。"]
+  ],
+  "机场|飞机场": [
+    ["airport", "", "乘民航班机出发或到达的机场。去机场可以说 go to the airport。"],
+    ["airfield", "", "供飞机起降的场地，常指设施较少的小型机场或军用机场。"]
+  ],
+  "行李提取处|行李领取处": [
+    ["baggage claim", "baggage", "美国机场常见标识，指下飞机后领取托运行李的区域。"],
+    ["baggage reclaim", "baggage", "英国机场常见的说法。"]
+  ],
+  "行李转盘|行李传送带": [
+    ["baggage carousel", "carousel", "机场行李提取区循环运送箱包的传送带。找转盘可问 Which carousel?"]
+  ],
+  "过道座位|靠过道的座位|靠走道的座位": [
+    ["aisle seat", "seat", "紧挨过道的座位。值机时可以说 Could I have an aisle seat?"]
+  ],
+  "高铁|高速铁路": [
+    ["high-speed rail", "rail", "指高速铁路系统，坐高铁出行可以说 travel by high-speed rail。"],
+    ["high-speed train", "train", "指具体一列高速列车，如 take a high-speed train。"]
+  ],
+  "地铁": [
+    ["subway", "", "美式英语常用。坐地铁可以说 take the subway。"],
+    ["metro", "", "许多城市把当地的地铁系统称为 metro。"],
+    ["underground", "", "英国常用。伦敦地铁也常叫 the Tube。"]
+  ],
+  "公交站|公交车站|公共汽车站|巴士站": [
+    ["bus stop", "stop", "路边上下公交车的站点。多条线路始发或终到的大站可以说 bus station。"]
+  ],
+  "人行道": [
+    ["sidewalk", "", "美式英语里沿着街道供人步行的路面。"],
+    ["pavement", "", "英式英语里指人行道。在美国也可以泛指铺过的路面。"]
+  ],
+  "斑马线|人行横道": [
+    ["crosswalk", "", "美式英语常用，指行人横穿马路的指定区域。"],
+    ["pedestrian crossing", "crossing", "英式英语里人行横道的通称。"],
+    ["zebra crossing", "crossing", "特指画有一条条黑白相间或明暗相间条纹的人行横道。"]
+  ],
+  "红绿灯|交通灯|交通信号灯": [
+    ["traffic light", "light", "一个交通信号灯。指路时常说 Turn left at the traffic lights."],
+    ["stoplight", "", "美式英语里也常用来指红绿灯。"]
+  ],
+  "停车场": [
+    ["parking lot", "", "美式英语里常指露天停车场。"],
+    ["car park", "", "英式英语里停车场的常用说法。"],
+    ["parking garage", "garage", "美式英语里指停车楼或室内停车场。"]
+  ],
+  "停车位|车位": [
+    ["parking space", "space", "供一辆车停放的位置。口语里也常说 parking spot。"]
+  ],
+  "加油站": [
+    ["gas station", "", "美式英语常用，给车加油可以说 get gas。"],
+    ["petrol station", "", "英式英语常用，汽油叫 petrol。"]
+  ],
+  "后备箱|后备厢|汽车后备箱": [
+    ["trunk", "", "美式英语里汽车放行李的空间。可以说 Put it in the trunk."],
+    ["boot", "", "英式英语里指汽车后备箱。"]
+  ],
+  "电梯|直梯": [
+    ["elevator", "", "美式英语常用。坐电梯上楼可以说 take the elevator up。"],
+    ["lift", "", "英式英语常用，指在楼层间升降的电梯。"]
+  ],
+  "扶梯|自动扶梯|手扶梯|电扶梯": [
+    ["escalator", "", "像楼梯一样循环移动的设备。坐扶梯可以说 take the escalator。"]
+  ],
+  "打气筒|自行车打气筒|单车打气筒": [
+    ["bike pump", "pump", "给自行车轮胎打气的工具。随车携带的小气筒常叫 mini pump。"],
+    ["pump", "", "已经在谈轮胎时可以直接这样说。"]
+  ],
+  "自行车锁|单车锁": [
+    ["bike lock", "lock", "用来锁自行车的锁。U 形锁叫 U-lock，链条锁叫 chain lock。"]
+  ],
+  "脚踏板|自行车脚踏|脚蹬子": [
+    ["pedal", "", "一边的脚踏板。自行车两侧的脚踏合起来说 pedals。"]
+  ],
+  "车把|自行车车把|单车车把": [
+    ["handlebars", "handlebar", "自行车上用来掌握方向的车把，通常用复数。"]
+  ],
+  "车铃|自行车铃|自行车铃铛": [
+    ["bike bell", "bell", "装在自行车车把上的铃。按铃可以说 ring the bell。"]
+  ],
+  "水壶架|自行车水壶架": [
+    ["bottle cage", "cage", "固定在自行车车架上用来放水壶的架子，也叫 water bottle cage。"]
+  ],
+  "骑行手套|自行车手套": [
+    ["cycling gloves", "gloves", "骑车时戴的手套。露指款可以说 fingerless cycling gloves。"]
+  ],
+  "护肘|护肘垫": [
+    ["elbow pads", "pad", "运动中保护肘部的垫子，单个是 an elbow pad。"]
+  ],
+  "瑜伽垫|瑜珈垫": [
+    ["yoga mat", "mat", "做瑜伽时铺在地上的垫子。把垫子展开可以说 roll out a yoga mat。"]
+  ],
+  "跳绳": [
+    ["jump rope", "rope", "美式英语里指跳绳用的绳子，也可以指跳绳这个动作。"],
+    ["skipping rope", "rope", "英式英语里指这根绳子，动作常说 skip。"]
+  ],
+  "羽毛球": [
+    ["badminton", "", "指这项运动。打羽毛球可以说 play badminton。"],
+    ["shuttlecock", "", "指用球拍打的那只球，口语里也有人叫 birdie。"]
+  ],
+  "羽毛球拍|羽球拍": [
+    ["badminton racket", "racket", "打羽毛球用的球拍。racket 也可以拼作 racquet。"]
+  ],
+  "公寓|公寓房": [
+    ["apartment", "", "美式英语里指一套公寓。找房时可以说 a one-bedroom apartment。"],
+    ["flat", "", "英式英语常用，指一套公寓。"]
+  ],
+  "宿舍|学生宿舍|宿舍楼|寝室": [
+    ["dorm", "", "美国校园里常用的简称。说住校可以说 I live in a dorm."],
+    ["dormitory", "", "完整说法，可以指宿舍楼，也可以指多人合住的大房间。"],
+    ["residence hall", "", "学校官网、住宿合同和楼名里常见，通常指学生宿舍楼。"]
+  ],
+  "食堂|学校食堂|学生食堂": [
+    ["dining hall", "hall", "美国大学校园里学生吃饭的餐厅，常搭配学校的 meal plan。"],
+    ["cafeteria", "", "排队选菜、端着餐盘自己找座位的自助式食堂。"],
+    ["canteen", "", "英式英语里学校或单位的食堂。"]
+  ],
+  "学生证|学生卡": [
+    ["student ID", "ID card", "学生身份证件。要明确指实体卡片可以说 student ID card。学号常说 student ID number。"]
+  ],
+  "校园卡|校园一卡通": [
+    ["campus card", "card", "在学校里用于门禁、就餐、借书等的卡。"]
+  ],
+  "作业|课后作业": [
+    ["homework", "", "课后要做的功课，通常不可数。说作业多可以说 a lot of homework。"],
+    ["assignment", "", "老师布置的一项具体任务，可以数。两项作业是 two assignments。"]
+  ],
+  "论文": [
+    ["paper", "", "课程论文或学术论文的常用说法。学期论文叫 term paper。"],
+    ["essay", "", "围绕一个论点展开的文章，常见于写作课或人文课程。"],
+    ["thesis", "", "学位论文，在美国常指硕士论文，也可以指文章的中心论点。"],
+    ["dissertation", "", "在美国通常指博士论文，具体叫法会随国家和学校变化。"]
+  ],
+  "成绩单|在校成绩单": [
+    ["transcript", "", "列出所修课程和成绩的记录。申请学校常用 official transcript。"],
+    ["report card", "", "中小学每学期发给学生或家长的成绩报告。"]
+  ],
+  "课程表|课表": [
+    ["class schedule", "schedule", "美式英语里列出上课时间和地点的表。"],
+    ["timetable", "", "英式英语里学校的课表。也可以指车次时刻表。"]
+  ],
+  "助教|教学助理": [
+    ["teaching assistant", "assistant", "协助授课、答疑或批改作业的人，大学里常简称 TA。"]
+  ],
+  "实习|实习工作": [
+    ["internship", "", "一段实习经历。暑期实习叫 summer internship，实习生叫 intern。"]
+  ],
+  "小票|购物小票|收银小票": [
+    ["receipt", "", "付款后拿到的购物凭证。结账时可以说 Could I get a receipt?"]
+  ],
+  "账单|帐单": [
+    ["bill", "", "餐费、水电费等需要支付的费用清单。电费单是 electricity bill。"],
+    ["check", "", "美国餐厅结账时常说 Could we get the check, please?"]
+  ],
+  "发票": [
+    ["invoice", "", "列明商品或服务、金额和付款信息的单据。需要报销时可以问 Can you issue an invoice?"]
+  ],
+  "外卖": [
+    ["delivery", "", "强调送到家或办公室。点外送可以说 order food for delivery。"],
+    ["takeout", "", "美式英语里指餐馆做好的带走吃的饭菜，可以自取。也写作 take-out。"],
+    ["takeaway", "", "英式英语里指外带的饭菜，也可指卖外带食品的餐馆。"]
+  ],
+  "外带|打包带走": [
+    ["to go", "go", "美式英语里点餐时说要带走。可以说 To go, please."],
+    ["takeaway", "", "英式英语里常见，如 a takeaway coffee。"]
+  ],
+  "打包盒|外卖盒|外带盒": [
+    ["to-go box", "box", "美国餐厅里把剩菜带走用的盒子。可以问 Could I get a to-go box?"],
+    ["takeout container", "container", "外卖或外带食物用的容器，形状和材质不限。"]
+  ],
+  "购物车|超市购物车": [
+    ["shopping cart", "cart", "美式英语里超市的手推车，也常指网购时的购物车。"],
+    ["shopping trolley", "trolley", "英式英语里超市用的手推车。"]
+  ],
+  "快递|快递包裹": [
+    ["package", "", "美式英语里收到的包裹。说快递到了可以说 My package is here."],
+    ["parcel", "", "英式英语常用，指邮寄或递送的包裹。"],
+    ["courier", "", "指递送包裹的人或快递公司。"]
   ]
 }

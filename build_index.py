@@ -148,7 +148,8 @@ def candidates(query, senses, index):
     branches = children.get(query, ())
     # Very productive endings (e.g. 性) would mostly group unrelated concepts.
     if 0 < len(branches) <= 150 and 0 < len(contexts) <= 30:
-        neighbors = {i for t in branches for i in by_term[t]}
+        # Break ties in source order, independent of the hash order of Chinese terms.
+        neighbors = sorted({i for t in branches for i in by_term[t]})
         competitors = defaultdict(set)
         for i in neighbors:
             other = senses[i]
@@ -223,13 +224,15 @@ def row(item):
             f'<b>{escape(form)}</b></a>　{escape(gloss)}{destination}</div>')
 
 
-def render(groups):
+def render(groups, reviewed_count=0):
     direct, related = groups
     if not related:
         return "".join(map(row, direct))
-    core = "".join(map(row, direct[:4]))
+    # Related phrases should never push reviewed distinctions into the fold.
+    limit = max(4, reviewed_count)
+    core = "".join(map(row, direct[:limit]))
     suggestions = "".join(map(row, related[:8]))
-    rest = direct[4:] + related[8:]
+    rest = direct[limit:] + related[8:]
     more = ("<details><summary>更多候选</summary>" + "".join(map(row, rest)) + "</details>") if rest else ""
     return core + '<div style="margin-top:.55em;color:#777;font-size:.82em">相关说法</div>' + suggestions + more
 
@@ -245,21 +248,36 @@ def chinese_aliases(term):
 
 
 def reviewed_rows(native):
-    notes = json.loads(Path(__file__).with_name("用法补充.json").read_text(encoding="utf-8"))
+    # Preserve repeated JSON keys until validation, even for uninstalled words.
+    text = Path(__file__).with_name("用法补充.json").read_text(encoding="utf-8")
+    groups = json.loads(text, object_pairs_hook=list)
+    aliases = set()
     result = {}
-    for names, items in notes.items():
+    for names, items in groups:
+        queries = names.split("|")
+        for name in queries:
+            if not name or name != name.strip() or name.casefold() in aliases:
+                raise ValueError(f"用法补充的查词入口为空、含多余空格或重复：{names}")
+            aliases.add(name.casefold())
+        if not items:
+            raise ValueError(f"用法补充缺少英文表达：{names}")
         rows = []
+        labels = set()
         for form, fallback, gloss in items:
-            target = native.get(form.casefold()) or native.get(fallback.casefold())
-            if not target:
-                continue  # Editions differ. Only offer links to installed headwords.
-            rows.append((target, form, gloss))
-        if not rows:
-            continue
-        for name in names.split("|"):
-            if name in result:
-                raise ValueError(f"重复的用法补充：{name}")
-            result[name] = rows
+            if not form or not gloss or any(s != s.strip() for s in (form, fallback, gloss)):
+                raise ValueError(f"用法补充的表达或说明无效：{names} / {form}")
+            label = form.casefold()
+            if label in labels:
+                raise ValueError(f"用法补充的英文表达重复：{names} / {form}")
+            labels.add(label)
+            target = native.get(label)
+            if not target and fallback:
+                target = native.get(fallback.casefold())
+            if target:
+                rows.append((target, form, gloss))
+        if rows:
+            for name in queries:
+                result[name] = rows
     return result
 
 
@@ -273,10 +291,11 @@ def build(senses, output, native, phrases):
     pages = {}
     for term in sorted(index[0].keys() | phrases.keys() | aliases.keys() | notes.keys()):
         direct, related = candidates(term, senses, index) if term in index[0] else ([], [])
-        chosen = list(notes.get(term, []))
-        # Context-specific expressions are more helpful here than broad words
-        # whose primary senses are a cloth towel or handkerchief.
-        seen = {"towel", "handkerchief"} if term == "纸巾" else set()
+        reviewed = notes.get(term, ())
+        chosen = list(reviewed)
+        # Suppress broad matches only when a more specific option is available.
+        # Small dictionaries may otherwise produce an empty page.
+        seen = {"towel", "handkerchief"} if term == "纸巾" and chosen else set()
         seen.update(r[1].casefold() for r in chosen)
         def append_unique(dest, rows):
             for item in rows:
@@ -293,8 +312,8 @@ def build(senses, output, native, phrases):
             phrase_rows = [(target, en, source_term) for en, target in sorted(phrases.get(source_term, {}).items())]
             append_unique(extra, phrase_rows)
         append_unique(extra, related)
-        pages[term] = render((chosen, extra))
-    description = "本地双解词库的释义与搭配，另附日常用品选词提示。完整搭配没有独立词条时，会标出点击后打开的英文词。"
+        pages[term] = render((chosen, extra), len(reviewed))
+    description = "本地双解词库的释义与搭配，另附日常生活、校园和出行选词提示。完整搭配没有独立词条时，会标出点击后打开的英文词。"
     writer = MDictWriter(pages, TITLE, description)
     import tempfile
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as f:
